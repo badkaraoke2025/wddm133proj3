@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+/*
+  Three — Design system
+  ---------------------
+  Direction: editorial modernism, paper-tone, restrained.
+  Typography does the heavy lifting; color stays out of the way.
+*/
+
+@theme {
+  /* Type */
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  /* Paper & ink */
+  --color-paper: #f4efe6;
+  --color-paper-deep: #ebe4d4;
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #4a4a48;
+  --color-ink-muted: #8c8a84;
+  --color-rule: #d9d2c2;
+
+  /* Accents — used sparingly */
+  --color-ember: #b24a2c;    /* "won" */
+  --color-sage: #6b7f5e;     /* "in progress" */
+  --color-bone: #c4b89f;     /* "missed" */
+
+  /* Dark mode variants */
+  --color-paper-dark: #121110;
+  --color-paper-deep-dark: #1c1a17;
+  --color-ink-dark: #eeeae0;
+  --color-ink-soft-dark: #b8b3a7;
+  --color-ink-muted-dark: #7a766e;
+  --color-rule-dark: #2b2823;
+}
+
+:root {
+  color-scheme: light;
+  --bg: var(--color-paper);
+  --bg-deep: var(--color-paper-deep);
+  --fg: var(--color-ink);
+  --fg-soft: var(--color-ink-soft);
+  --fg-muted: var(--color-ink-muted);
+  --rule: var(--color-rule);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--color-paper-dark);
+  --bg-deep: var(--color-paper-deep-dark);
+  --fg: var(--color-ink-dark);
+  --fg-soft: var(--color-ink-soft-dark);
+  --fg-muted: var(--color-ink-muted-dark);
+  --rule: var(--color-rule-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: var(--color-paper-dark);
+    --bg-deep: var(--color-paper-deep-dark);
+    --fg: var(--color-ink-dark);
+    --fg-soft: var(--color-ink-soft-dark);
+    --fg-muted: var(--color-ink-muted-dark);
+    --rule: var(--color-rule-dark);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100dvh;
+  /* Subtle paper grain */
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(0, 0, 0, 0.012) 0%, transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(0, 0, 0, 0.012) 0%, transparent 40%);
+}
+
+/* Reset button defaults */
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Focus ring — matches paper aesthetic */
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-ember);
+  color: var(--color-paper);
+}
+
+/* Motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Display heading utility */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.display-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+/* Label utility — small caps, mono */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--fg-muted);
+}
+
+/* Editorial rule */
+.rule {
+  height: 1px;
+  background: var(--rule);
+  border: 0;
+}
+
+/* Slot — the three core boxes */
+.slot {
+  position: relative;
+  background: var(--bg-deep);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.slot[data-done="true"] {
+  background: transparent;
+}
+
+.slot:hover {
+  border-color: var(--fg-soft);
+}
+
+/* Heat map cell */
+.heat-cell {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--bg-deep);
+  border: 1px solid var(--rule);
+  transition: transform 120ms ease;
+}
+
+.heat-cell:hover {
+  transform: scale(1.15);
+  z-index: 1;
+}
+
+.heat-cell[data-status="won"] {
+  background: var(--color-ember);
+  border-color: var(--color-ember);
+}
+
+.heat-cell[data-status="full-unfinished"],
+.heat-cell[data-status="partial"] {
+  background: color-mix(in srgb, var(--color-sage) 40%, var(--bg-deep));
+  border-color: color-mix(in srgb, var(--color-sage) 60%, var(--rule));
+}
+
+.heat-cell[data-status="missed"] {
+  background: color-mix(in srgb, var(--color-bone) 30%, var(--bg-deep));
+  border-color: color-mix(in srgb, var(--color-bone) 50%, var(--rule));
+}
+
+/* Ink checkmark */
+.check-mark {
+  stroke: var(--color-ember);
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Input — borderless, underlined */
+.ink-input {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  color: var(--fg);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: 0.75rem 0;
+  transition: border-color 180ms ease;
+}
+
+.ink-input::placeholder {
+  color: var(--fg-muted);
+}
+
+.ink-input:focus {
+  outline: none;
+  border-bottom-color: var(--fg);
+}
+
+/* Pill button */
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  background: var(--fg);
+  color: var(--bg);
+  border-radius: 999px;
+  transition: transform 120ms ease, background-color 180ms ease;
+}
+
+.btn-ink:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-ink:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--fg-soft);
+  border-radius: 999px;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.btn-ghost:hover {
+  color: var(--fg);
+  background: var(--bg-deep);
+}
+
+/* Offline banner */
+.offline-banner {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Install prompt card */
+.install-card {
+  background: var(--fg);
+  color: var(--bg);
+  border-radius: 4px;
+}
+
+/* App container */
+.app-shell {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 6rem;
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    padding: 3rem 2rem 6rem;
+    max-width: 720px;
+  }
+}
+
+/* Nav */
+.nav-tab {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.nav-tab[data-active="true"] {
+  color: var(--fg);
+  border-bottom-color: var(--fg);
+}
+
+.nav-tab:hover {
+  color: var(--fg);
+}
